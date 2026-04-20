@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package feedrank.v1;
+
+option go_package = "github.com/The-Christopher-Robin/feed-rank/serving/gen/feedrankpb;feedrankpb";
+
+// CandidateService returns a ranked candidate set for a user.
+service CandidateService {
+  rpc GetCandidates(GetCandidatesRequest) returns (GetCandidatesResponse);
+  rpc Health(HealthRequest) returns (HealthResponse);
+}
+
+message GetCandidatesRequest {
+  string user_id = 1;
+  int32 limit = 2;
+  // Optional variant hint for A/B or canary routing.
+  string variant = 3;
+}
+
+message GetCandidatesResponse {
+  repeated Candidate candidates = 1;
+  string model_version = 2;
+  string variant = 3;
+  int64 served_at_unix_ms = 4;
+}
+
+message Candidate {
+  string video_id = 1;
+  float score = 2;
+  // Debug breakdown: dot product, recency bonus, diversity penalty, etc.
+  map<string, float> features = 3;
+}
+
+message HealthRequest {}
+
+message HealthResponse {
+  string status = 1;
+  string model_version = 2;
+}

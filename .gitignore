@@ -1,0 +1,40 @@
+# Go
+serving/bin/
+serving/feedrank-serve
+serving/feedrank-loadgen
+*.test
+*.out
+vendor/
+
+# Generated protobuf
+serving/gen/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# PyTorch / training artifacts
+data/*.parquet
+data/*.pt
+data/checkpoints/
+data/events/
+data/profiles/
+!data/.gitkeep
+
+# Local config
+.env
+.env.local
+
+# Editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
