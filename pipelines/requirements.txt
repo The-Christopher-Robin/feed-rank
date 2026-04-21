@@ -1,0 +1,6 @@
+confluent-kafka==2.4.0
+redis==5.0.4
+numpy==1.26.4
+pyarrow==15.0.2
+apache-flink==1.18.1
+pytest==8.2.0
