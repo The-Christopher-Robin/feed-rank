@@ -1,0 +1,9 @@
+[tool.pytest.ini_options]
+testpaths = ["pipelines/tests", "training/tests", "safeguards/tests"]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
